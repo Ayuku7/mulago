@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mulago Hospital Appointment Form</title>
+</head>
+<body>
+
+    <h1>Mulago National Referral Hospital</h1>
+    <h2>Outpatient Appointment Request Form</h2>
+
+    <form action="submit_appointment.php" method="POST">
+
+        <!-- Full name -->
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname"
+               required maxlength="100">
+        <br><br>
+
+        <!-- Phone number -->
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone"
+               pattern="(0|\+256)7[0-9]{8}"
+               title="Enter a number such as 0771234567 or +256771234567"
+               required>
+        <br><br>
+
+        <!-- Email -->
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email"
+               required maxlength="100">
+        <br><br>
+
+        <!-- Date of birth -->
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob"
+               min="1900-01-01" max="2026-11-28"
+               required>
+        <br><br>
+
+        <!-- Patient type -->
+        <p>Patient Type:</p>
+
+        <input type="radio" id="new" name="patient_type"
+               value="New" required>
+        <label for="new">New</label>
+
+        <input type="radio" id="returning" name="patient_type"
+               value="Returning">
+        <label for="returning">Returning</label>
+        <br><br>
+
+        <!-- Clinic -->
+        <label for="clinic">Preferred Clinic:</label>
+        <select id="clinic" name="clinic" required>
+            <option value="">-- Select a clinic --</option>
+            <option value="General">General Outpatient Clinic</option>
+            <option value="Paediatrics">Paediatrics Clinic</option>
+            <option value="Dental">Dental Clinic</option>
+            <option value="Eye">Eye Clinic</option>
+            <option value="ENT">ENT Clinic</option>
+            <option value="Dermatology">Dermatology Clinic</option>
+        </select>
+        <br><br>
+
+        <!-- Preferred date -->
+        <label for="appointment_date">
+            Preferred Appointment Date:
+        </label>
+        <input type="date" id="appointment_date"
+               name="appointment_date"
+               min="2026-11-28" max="2027-11-28"
+               required>
+        <br><br>
+
+        <!-- Preferred time -->
+        <label for="appointment_time">
+            Preferred Appointment Time:
+        </label>
+        <input type="time" id="appointment_time"
+               name="appointment_time"
+               min="08:00" max="17:00"
+               required>
+        <br><br>
+
+        <!-- Symptoms -->
+        <label for="symptoms">Describe Your Symptoms:</label>
+        <textarea id="symptoms" name="symptoms"
+                  rows="5" cols="40"
+                  maxlength="500"
+                  required></textarea>
+        <br><br>
+
+        <button type="submit">Submit Appointment Request</button>
+
+    </form>
+
+</body>
+</html>
